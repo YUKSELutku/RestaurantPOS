@@ -1,0 +1,24 @@
+﻿<Window x:Class="KeyGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lisans Üretici (Sadece Yönetici İçin)" Height="500" Width="500" 
+        WindowStartupLocation="CenterScreen" Background="#f0f2f5">
+
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Center">
+
+            <TextBlock Text="LİSANS ANAHTARI ÜRETİCİ" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20" Foreground="#333"/>
+
+            <TextBlock Text="Müşterinin Makine Kodu:" FontWeight="Bold"/>
+            <TextBox x:Name="txtMachineCode" Height="35" Padding="5" Margin="0,5,0,15" BorderBrush="#007bff"/>
+
+            <Button Content="ŞİFREYİ ÜRET" Click="BtnGenerate_Click" Height="40" Background="#28a745" Foreground="White" FontWeight="Bold"/>
+
+            <TextBlock Text="Müşteriye Verilecek Şifre:" FontWeight="Bold" Margin="0,20,0,5"/>
+            <TextBox x:Name="txtLicenseKey" Height="40" Padding="5" FontSize="16" FontWeight="Bold" Background="#e9ecef" IsReadOnly="True"/>
+
+            <Button Content="Kopyala" Click="BtnCopy_Click" HorizontalAlignment="Right" Margin="0,5,0,0" Width="80"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

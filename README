@@ -1,0 +1,86 @@
+🍽️ Restaurant POS Automation System (Open Source)
+A comprehensive, robust, and visually driven desktop application designed to digitize restaurant operations. This project demonstrates a full-stack desktop solution including Visual Table Management, Kitchen Display Systems (KDS), Financial Reporting, and a custom Hardware-Locked Licensing System.
+
+🔑 Getting Started & Licensing (Important!)
+This project simulates a commercial hardware-lock mechanism. When you run the application for the first time, it will ask for a License Key specific to your machine's hardware ID (CPU & Motherboard Serial).
+
+To run the project locally, follow these steps:
+
+Build the Solution:
+
+Open Restaurant.sln in Visual Studio.
+
+Build the entire solution (This will build both Restaurant and KeyGenerator projects).
+
+Get Your Machine Code:
+
+Run the Restaurant application.
+
+A "License Activation" window will appear displaying your Machine Code. Copy this code.
+
+Generate a Key:
+
+Go to the solution explorer and run the KeyGenerator project.
+
+Paste your Machine Code into the generator.
+
+Click "Generate Key".
+
+Activate:
+
+Copy the generated key back into the Restaurant application.
+
+Click "Activate". The application is now unlocked for your machine!
+
+Note: This security layer is implemented to demonstrate advanced C# System.Management capabilities and protection algorithms.
+
+🌟 Key Features
+🏢 Visual Table Management
+Drag & Drop Interface: Admins can design the restaurant floor plan by dragging tables onto a canvas.
+
+Persistent Coordinates: Table positions (X/Y) are stored in the database.
+
+Live Status: Tables change color dynamically (🟩 Empty / 🟥 Occupied).
+
+🛒 Advanced Ordering System
+Dynamic Menu: Categories and products are fetched from the SQLite database.
+
+Smart Basket: Supports quantity adjustments, item removal, and instant calculations.
+
+Discounts: Percentage-based discount system.
+
+💰 Payment & Currency
+Multi-Currency Support: Integrates with Central Bank (TCMB) API for real-time exchange rates (USD, EUR, GBP).
+
+Payment Types: Cash, Credit Card, and Meal Cards (Sodexo, Multinet).
+
+👨‍🍳 Kitchen Display System (KDS)
+Real-Time Sync: Orders placed by waiters appear instantly on the kitchen screen.
+
+Workflow: Chefs can mark orders as "Ready" to update the status.
+
+🛠️ Technology StackCategoryTechnology UsedFramework.NET 8.0 (C#)UI / UXWPF (Windows Presentation Foundation) / XAMLDatabaseSQLite (Production) / MS SQL Server (Development)ORMEntity Framework Core (Code-First)ChartsLiveCharts.WpfSecurityCustom Hardware Lock (WMI)
+
+🚀 Installation for Developers
+Clone the repository
+
+Bash
+git clone https://github.com/YUKSELutku/RestaurantPOS.git
+Open in Visual Studio
+
+Open Restaurant.sln.
+
+Database Setup
+
+The application uses Code-First Migrations.
+
+When you run the app, context.Database.EnsureCreated() will automatically generate the Restoran.db SQLite file in the bin/output directory. No manual SQL setup is required.
+
+Run
+
+Ensure Restaurant is set as the StartUp project.
+
+Press F5.
+
+🤝 Contributing
+This is an open-source project for educational purposes. Feel free to fork, submit PRs, or use the code to learn how to build complex WPF applications.

@@ -1,0 +1,157 @@
+﻿<Window x:Class="Restaurant.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Paneli - Menü Yönetimi" Icon="/Assets/logo.ico" WindowState="Maximized" WindowStartupLocation="CenterScreen" Height="641" Width="1122">
+
+    <Grid Margin="10">
+        <TabControl>
+
+            <TabItem Header="Ürün Yönetimi" FontSize="16" FontWeight="Bold">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#f8f9fa" CornerRadius="8" Padding="15" Margin="0,0,15,0">
+                        <StackPanel>
+                            <TextBlock Text="Ürün İşlemleri" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" Foreground="#333"/>
+
+                            <TextBlock Text="Ürün Adı:" FontWeight="Bold"/>
+                            <TextBox x:Name="txtName" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Fiyat (₺):" FontWeight="Bold"/>
+                            <TextBox x:Name="txtPrice" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Stok Adedi:" FontWeight="Bold"/>
+                            <TextBox x:Name="txtStock" Height="30" Padding="5" Margin="0,0,0,10" Text="0"/>
+
+                            <TextBlock Text="Kategori:" FontWeight="Bold"/>
+                            <ComboBox x:Name="cmbCategories" Height="30" Padding="5" Margin="0,0,0,20"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="btnSave" Content="KAYDET" Grid.Column="0" Height="40" Margin="0,0,5,0" Background="#28a745" Foreground="White" FontWeight="Bold" Click="BtnSave_Click"/>
+                                <Button x:Name="btnDelete" Content="SİL" Grid.Column="1" Height="40" Margin="5,0,0,0" Background="#dc3545" Foreground="White" FontWeight="Bold" Click="BtnDelete_Click"/>
+                            </Grid>
+                            <Button Content="TEMİZLE" Height="30" Margin="0,10,0,0" Background="#6c757d" Foreground="White" Click="BtnClear_Click"/>
+                            
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Column="1">
+                        <DataGrid x:Name="gridProducts" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="GridProducts_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="No" Binding="{Binding Id}" Width="40"/>
+                                <DataGridTextColumn Header="Kategori" Binding="{Binding Category.Name}" Width="140"/>
+                                <DataGridTextColumn Header="Ürün Adı" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Stok" Binding="{Binding StockQuantity}" Width="80"/>
+                                <DataGridTextColumn Header="Fiyat" Binding="{Binding Price, StringFormat=C2}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Kategori Yönetimi" FontSize="16" FontWeight="Bold">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#e9ecef" CornerRadius="8" Padding="15" Margin="0,0,15,0">
+                        <StackPanel>
+                            <TextBlock Text="Kategori İşlemleri" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" Foreground="#333"/>
+
+                            <TextBlock Text="Kategori Adı:" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCatName" Height="30" Padding="5" Margin="0,0,0,20"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="btnSaveCat" Content="KAYDET" Grid.Column="0" Height="40" Margin="0,0,5,0" Background="#17a2b8" Foreground="White" FontWeight="Bold" Click="BtnSaveCat_Click"/>
+                                <Button x:Name="btnDeleteCat" Content="SİL" Grid.Column="1" Height="40" Margin="5,0,0,0" Background="#dc3545" Foreground="White" FontWeight="Bold" Click="BtnDeleteCat_Click"/>
+                            </Grid>
+                            <Button Content="TEMİZLE" Height="30" Margin="0,10,0,0" Background="#6c757d" Foreground="White" Click="BtnClearCat_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Column="1" x:Name="gridCategories" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="GridCategories_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Kategori Adı" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Masa Yönetimi" FontSize="16" FontWeight="Bold">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#e9ecef" CornerRadius="8" Padding="15" Margin="0,0,15,0">
+                        <StackPanel>
+                            <TextBlock Text="Masa İşlemleri" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" Foreground="#333"/>
+
+                            <TextBlock Text="Masa Adı:" FontWeight="Bold"/>
+                            <TextBox x:Name="txtTableName" Height="30" Padding="5" Margin="0,0,0,20"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="btnSaveTable" Content="KAYDET" Grid.Column="0" Height="40" Margin="0,0,5,0" Background="#6f42c1" Foreground="White" FontWeight="Bold" Click="BtnSaveTable_Click"/>
+                                <Button x:Name="btnDeleteTable" Content="SİL" Grid.Column="1" Height="40" Margin="5,0,0,0" Background="#dc3545" Foreground="White" FontWeight="Bold" Click="BtnDeleteTable_Click"/>
+                            </Grid>
+                            <Button Content="TEMİZLE" Height="30" Margin="0,10,0,0" Background="#6c757d" Foreground="White" Click="BtnClearTable_Click"/>
+                            <Button Content="GÖRSEL MASA DÜZENLEME" 
+        Click="BtnOpenLayout_Click" 
+        Height="30" Margin="0,10,0,0" 
+        Background="#fd7e14" Foreground="White" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Column="1" x:Name="gridTables" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="GridTables_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Masa Adı" Binding="{Binding TableName}" Width="*"/>
+                            <DataGridCheckBoxColumn Header="Dolu mu?" Binding="{Binding IsOccupied}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="⚙️ Ayarlar" FontSize="16" FontWeight="Bold">
+                <StackPanel Margin="20">
+                    <Border Background="#fff3cd" BorderBrush="#ffeeba" BorderThickness="1" Padding="20" CornerRadius="5">
+                        <StackPanel>
+                            <TextBlock Text="Sistem Ayarları" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                            <CheckBox x:Name="chkStockTracking" 
+                          Content="Stok Takibini Aktif Et" 
+                          FontSize="16" 
+                          VerticalContentAlignment="Center"
+                          Checked="ChkStockTracking_Changed"
+                          Unchecked="ChkStockTracking_Changed"/>
+
+                            <TextBlock Text="* İşaretlenirse: Stok 0 olduğunda ürün satışı engellenir." Foreground="#666" Margin="25,5,0,0" FontStyle="Italic"/>
+                            <TextBlock Text="* İşaretlenmezse: Stok miktarına bakılmaksızın satış yapılır." Foreground="#666" Margin="25,0,0,0" FontStyle="Italic"/>
+                            <Separator Margin="0,20"/>
+                          
+                        </StackPanel>
+                    </Border>
+                    
+                    
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
