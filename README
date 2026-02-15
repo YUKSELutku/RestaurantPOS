@@ -1,86 +1,67 @@
-🍽️ Restaurant POS Automation System (Open Source)
-A comprehensive, robust, and visually driven desktop application designed to digitize restaurant operations. This project demonstrates a full-stack desktop solution including Visual Table Management, Kitchen Display Systems (KDS), Financial Reporting, and a custom Hardware-Locked Licensing System.
+# Restaurant POS Automation System
 
-🔑 Getting Started & Licensing (Important!)
-This project simulates a commercial hardware-lock mechanism. When you run the application for the first time, it will ask for a License Key specific to your machine's hardware ID (CPU & Motherboard Serial).
+A comprehensive, robust, and visually driven desktop application designed to digitize restaurant operations. This open-source project demonstrates a full-stack desktop solution including **Visual Table Management**, **Kitchen Display Systems (KDS)**, **Financial Reporting**, and a custom **Hardware-Locked Licensing System**.
 
-To run the project locally, follow these steps:
+![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
+![WPF](https://img.shields.io/badge/WPF-Desktop-0078D6?logo=windows)
+![SQLite](https://img.shields.io/badge/SQLite-Production-003B57?logo=sqlite)
+![EF Core](https://img.shields.io/badge/EF%20Core-Code%20First-512BD4?logo=nuget)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Build the Solution:
+## Overview
 
-Open Restaurant.sln in Visual Studio.
+Restaurant POS is a standalone Windows desktop application built with **WPF** and **.NET 10**. Unlike traditional web-based systems, this app runs entirely offline and uses a **Self-Contained** deployment model. It features a custom **Hardware Lock** security mechanism, ensuring the software only runs on authorized machines.
 
-Build the entire solution (This will build both Restaurant and KeyGenerator projects).
+## Key Features
 
-Get Your Machine Code:
+- **Visual Table Management** — Admin-controlled "Drag & Drop" canvas for designing floor plans. Table coordinates ($X, Y$) are persisted in SQLite, and status updates (Empty/Occupied) happen in real-time.
+- **Advanced Ordering System** — Dynamic menu fetching from the database. The "Smart Basket" handles quantity adjustments, item removal, and supports percentage-based discounts.
+- **Multi-Currency Support** — Real-time integration with the **Central Bank (TCMB) API** to fetch exchange rates and display order totals in USD ($), EUR (€), and GBP (£).
+- **Kitchen Display System (KDS)** — A dedicated view for kitchen staff that syncs instantly with waiter terminals. Chefs can mark orders as "Ready" to update table status.
+- **Hardware-Locked Licensing** — Advanced security layer using `System.Management`. Generates a unique `MachineID` based on CPU & Motherboard serials to prevent unauthorized copying.
+- **Payment Flexibility** — Supports Cash, Credit Card, and Meal Cards (Sodexo, Multinet).
 
-Run the Restaurant application.
+## Getting Started & Licensing 🔐
 
-A "License Activation" window will appear displaying your Machine Code. Copy this code.
+This project simulates a commercial hardware-lock mechanism. **You must generate a license key to run the app.**
 
-Generate a Key:
+1. **Build the Solution** — Open `Restaurant.sln` in Visual Studio and build all projects (Restaurant + KeyGenerator).
+2. **Get Machine Code** — Run the **Restaurant** app. Copy the unique code shown on the "License Activation" window.
+3. **Generate Key** — Run the **KeyGenerator** tool from the solution explorer, paste your Machine Code, and click `Generate Key`.
+4. **Activate** — Paste the resulting key back into the main Restaurant application and click `Activate`. The app is now unlocked for your machine!
 
-Go to the solution explorer and run the KeyGenerator project.
+> **Note:** This security layer is implemented to demonstrate advanced C# `System.Management` capabilities and protection algorithms.
 
-Paste your Machine Code into the generator.
+## Tech Stack
 
-Click "Generate Key".
+| Category | Technology Used |
+| :--- | :--- |
+| **Framework** | .NET 10.0 (C#) |
+| **UI / UX** | WPF (Windows Presentation Foundation) / XAML |
+| **Database** | **SQLite** (Production) / **MS SQL Server** (Development) |
+| **ORM** | Entity Framework Core (Code-First) |
+| **Charts** | LiveCharts.Wpf |
+| **Security** | Custom Hardware Lock (WMI) |
 
-Activate:
+## Installation for Developers
 
-Copy the generated key back into the Restaurant application.
+```bash
+# Clone the repository
+git clone [https://github.com/YUKSELutku/RestaurantPOS.git](https://github.com/YUKSELutku/RestaurantPOS.git)
 
-Click "Activate". The application is now unlocked for your machine!
-
-Note: This security layer is implemented to demonstrate advanced C# System.Management capabilities and protection algorithms.
-
-🌟 Key Features
-🏢 Visual Table Management
-Drag & Drop Interface: Admins can design the restaurant floor plan by dragging tables onto a canvas.
-
-Persistent Coordinates: Table positions (X/Y) are stored in the database.
-
-Live Status: Tables change color dynamically (🟩 Empty / 🟥 Occupied).
-
-🛒 Advanced Ordering System
-Dynamic Menu: Categories and products are fetched from the SQLite database.
-
-Smart Basket: Supports quantity adjustments, item removal, and instant calculations.
-
-Discounts: Percentage-based discount system.
-
-💰 Payment & Currency
-Multi-Currency Support: Integrates with Central Bank (TCMB) API for real-time exchange rates (USD, EUR, GBP).
-
-Payment Types: Cash, Credit Card, and Meal Cards (Sodexo, Multinet).
-
-👨‍🍳 Kitchen Display System (KDS)
-Real-Time Sync: Orders placed by waiters appear instantly on the kitchen screen.
-
-Workflow: Chefs can mark orders as "Ready" to update the status.
-
-🛠️ Technology StackCategoryTechnology UsedFramework.NET 8.0 (C#)UI / UXWPF (Windows Presentation Foundation) / XAMLDatabaseSQLite (Production) / MS SQL Server (Development)ORMEntity Framework Core (Code-First)ChartsLiveCharts.WpfSecurityCustom Hardware Lock (WMI)
-
-🚀 Installation for Developers
-Clone the repository
-
-Bash
-git clone https://github.com/YUKSELutku/RestaurantPOS.git
-Open in Visual Studio
-
-Open Restaurant.sln.
-
+# Open in Visual Studio
+start Restaurant.sln
 Database Setup
-
 The application uses Code-First Migrations.
 
-When you run the app, context.Database.EnsureCreated() will automatically generate the Restoran.db SQLite file in the bin/output directory. No manual SQL setup is required.
+You do not need to run manual SQL scripts.
+
+When you run the app, context.Database.EnsureCreated() will automatically generate the Restoran.db SQLite file in the bin/output directory.
 
 Run
-
 Ensure Restaurant is set as the StartUp project.
 
 Press F5.
 
-🤝 Contributing
+Contributing
 This is an open-source project for educational purposes. Feel free to fork, submit PRs, or use the code to learn how to build complex WPF applications.
